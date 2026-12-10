@@ -5,7 +5,7 @@ const frases=['Comienza la partida','¡Suerte para todos!','Han cantado centro',
 let ultimaFrase='',ultimoId='';
 function anunciar(t,id){ultimaFrase=t;ultimoId=id||'';$('aviso').textContent=t;if(id)Voces.decir(t,id);}
 const fraseId=f=>'frase_'+String(frases.indexOf(f)+1).padStart(2,'0');
-function imagen(c){const img=document.createElement('img');img.alt=nombre(c);img.src='cartas/'+c.id+'.webp';img.onerror=()=>{if(!img.dataset.fallback){img.dataset.fallback='1';img.src='cartas/'+c.id+'.png';return;}const span=document.createElement('span');span.textContent=nombre(c);img.replaceWith(span);};return img;}
+function imagen(c){const img=document.createElement('img');img.alt=nombre(c);img.src='cartas_WebP_MiPokino/cartas/'+c.id+'.webp';img.onerror=()=>{if(!img.dataset.fallback){img.dataset.fallback='1';img.src='cartas/'+c.id+'.png';return;}const span=document.createElement('span');span.textContent=nombre(c);img.replaceWith(span);};return img;}
 function render(){const s=Pokino.estado(),id=s.extraidas.at(-1),c=Pokino.baraja.find(c=>c.id===id);$('contador').textContent='Extraídas: '+s.extraidas.length+' / 48 · Pendientes: '+(48-s.extraidas.length);$('carta').replaceChildren();if(c)$('carta').append(imagen(c));else $('carta').textContent='Baraja preparada';$('nombre').textContent=c?nombre(c):'Comienza la partida';$('sacar').disabled=s.extraidas.length===48;$('modo').value=s.modo;}
 function panel(t){$('juego').hidden=true;$('panel').hidden=false;$('tituloPanel').textContent=t;$('contenido').replaceChildren();return $('contenido');}
 $('sacar').onclick=()=>{const c=Pokino.sacar();if(c)anunciar(nombre(c),c.id);render();};
@@ -23,4 +23,4 @@ $('estadisticas').onclick=()=>{const p=panel('Estadísticas'),s=Pokino.estado();
 $('completa').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{anunciar('Pantalla completa no disponible en este navegador');}};
 render();
 
-const precargadas=new Map();async function precargar(){for(const c of Pokino.pendientes()){if(precargadas.has(c.id))continue;const img=new Image();precargadas.set(c.id,img);await new Promise(ok=>{img.onload=ok;img.onerror=()=>{img.onerror=ok;img.src='cartas/'+c.id+'.png';};img.src='cartas/'+c.id+'.webp';});}}window.addEventListener('load',()=>setTimeout(precargar,800));
+const precargadas=new Map();async function precargar(){for(const c of Pokino.pendientes()){if(precargadas.has(c.id))continue;const img=new Image();precargadas.set(c.id,img);await new Promise(ok=>{img.onload=ok;img.onerror=()=>{img.onerror=ok;img.src='cartas/'+c.id+'.png';};img.src='cartas_WebP_MiPokino/cartas/'+c.id+'.webp';});}}window.addEventListener('load',()=>setTimeout(precargar,800));
