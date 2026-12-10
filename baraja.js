@@ -1,0 +1,6 @@
+const BarajaLocal=(()=>{
+const urls=new Map();const db=new Promise((ok,no)=>{const q=indexedDB.open('mipokino-cartas',1);q.onupgradeneeded=()=>q.result.createObjectStore('cartas');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error);});
+async function cargar(){const d=await db;return new Promise((ok,no)=>{const q=d.transaction('cartas').objectStore('cartas').openCursor();q.onsuccess=()=>{const c=q.result;if(!c)return ok();if(urls.has(c.key))URL.revokeObjectURL(urls.get(c.key));urls.set(c.key,URL.createObjectURL(c.value));c.continue();};q.onerror=()=>no(q.error);});}
+async function importar(files){const validos=new Map();for(const f of files){const id=f.name.toLowerCase().replace(/\.[^.]+$/,'');if(Pokino.baraja.some(c=>c.id===id)&&/\.(png|jpe?g|webp)$/i.test(f.name)){const bitmap=await createImageBitmap(f);bitmap.close();validos.set(id,f);}}const d=await db;await new Promise((ok,no)=>{const t=d.transaction('cartas','readwrite');for(const [id,f] of validos)t.objectStore('cartas').put(f,id);t.oncomplete=ok;t.onerror=()=>no(t.error);t.onabort=()=>no(t.error);});await cargar();return validos.size;}
+return {cargar,importar,url:id=>urls.get(id),cantidad:()=>urls.size};
+})();
