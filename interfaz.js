@@ -10,7 +10,7 @@ function render(){const s=Pokino.estado(),id=s.extraidas.at(-1),c=Pokino.baraja.
 function panel(t){$('juego').hidden=true;$('panel').hidden=false;$('tituloPanel').textContent=t;$('contenido').replaceChildren();return $('contenido');}
 $('sacar').onclick=()=>{const c=Pokino.sacar();if(c)anunciar(nombre(c),c.id);render();};
 $('fin').onclick=()=>{if(confirm('¿Finalizar la partida y guardar el historial?')){Pokino.finalizar();render();anunciar(frases.at(-1),fraseId(frases.at(-1)));}};
-$('mezclar').onclick=()=>{anunciar('El sorteo selecciona al azar entre las cartas pendientes en cada extracción. No hay un orden fijo que mezclar.');};
+$('mezclar').onclick=()=>{const n=Pokino.mezclar();$('aviso').textContent=n?'Baraja mezclada: '+n+' cartas pendientes.':'No quedan cartas pendientes.';};
 function actualizarSilencio(){$('silencio').textContent=Voces.config().silencio?'Activar voz':'Silenciar';}
 $('silencio').onclick=()=>{Voces.ajustar({silencio:!Voces.config().silencio});actualizarSilencio();};
 for(const p of [...Voces.perfiles,{id:'sin',nombre:'Sin voz'}])$('voz').add(new Option(p.nombre,p.id));$('voz').value=Voces.config().voz;$('volumen').value=Voces.config().volumen;$('voz').onchange=e=>Voces.ajustar({voz:e.target.value});$('volumen').oninput=e=>Voces.ajustar({volumen:Number(e.target.value)});$('probarVoz').onclick=()=>anunciar(frases[0],fraseId(frases[0]));actualizarSilencio();
